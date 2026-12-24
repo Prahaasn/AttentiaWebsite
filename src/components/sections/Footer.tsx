@@ -1,29 +1,24 @@
 "use client";
 
-import { Twitter, Linkedin, Instagram, Mail, Phone } from "lucide-react";
+import { Mail, Phone } from "lucide-react";
 
 const footerLinks = {
   product: [
-    { label: "Features", href: "#features" },
-    { label: "Pricing", href: "#pricing" },
-    { label: "How It Works", href: "#how-it-works" },
+    { label: "Features", href: "/#features" },
+    { label: "Pricing", href: "/#pricing" },
+    { label: "How It Works", href: "/#how-it-works" },
   ],
-  company: [
-    { label: "About", href: "/about" },
-    { label: "Careers", href: "/careers" },
-    { label: "Press", href: "/press" },
+  device: [
+    { label: "Overview", href: "/#product" },
+    { label: "Details", href: "/product" },
   ],
   support: [
-    { label: "Contact", href: "/contact" },
-    { label: "Privacy", href: "/privacy" },
-    { label: "Terms", href: "/terms" },
+    { label: "Contact", href: "mailto:prahaasn2145@gmail.com" },
+    { label: "FAQ", href: "/#faq" },
   ],
 };
 
 const socialLinks = [
-  { icon: Twitter, href: "https://twitter.com", label: "Twitter" },
-  { icon: Linkedin, href: "https://linkedin.com", label: "LinkedIn" },
-  { icon: Instagram, href: "https://instagram.com", label: "Instagram" },
   { icon: Mail, href: "mailto:prahaasn2145@gmail.com", label: "Email" },
   { icon: Phone, href: "tel:9843779723", label: "Phone" },
 ];
@@ -79,11 +74,11 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Company Links */}
+          {/* Device Links */}
           <div>
-            <h4 className="font-semibold mb-4 text-white">Company</h4>
+            <h4 className="font-semibold mb-4 text-white">DM-1</h4>
             <ul className="space-y-3">
-              {footerLinks.company.map((link) => (
+              {footerLinks.device.map((link) => (
                 <li key={link.label}>
                   <a
                     href={link.href}

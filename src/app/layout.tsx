@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     title: "Attentia | AI-Powered Driver Safety",
     description:
       "Advanced AI to detect distracted driving in real-time. Professional-grade safety for just $165.",
-    url: "https://attentiadrive.com",
+    url: "https://attentia.prahaasnukala.com",
     siteName: "Attentia",
     type: "website",
     locale: "en_US",
