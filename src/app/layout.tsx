@@ -1,55 +1,30 @@
-import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Overpass } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
+// Overpass is drawn from Highway Gothic, the lettering on US road signs.
+const overpass = Overpass({ subsets: ["latin"], variable: "--font-overpass", display: "swap" });
+
+const title = "Attentia: a dashboard camera that notices when you look away";
+const description =
+  "Attentia is a small camera for your dashboard. If your eyes leave the road for too long, it tells you.";
 
 export const metadata: Metadata = {
-  title: "Attentia | AI-Powered Driver Safety",
-  description:
-    "Attentia uses advanced AI to detect distracted driving in real-time, alerting drivers before accidents happen. Professional-grade safety for just $165.",
-  keywords: [
-    "driver safety",
-    "distracted driving",
-    "AI monitoring",
-    "car safety device",
-    "teen driver safety",
-    "fleet management",
-  ],
-  authors: [{ name: "Attentia" }],
-  openGraph: {
-    title: "Attentia | AI-Powered Driver Safety",
-    description:
-      "Advanced AI to detect distracted driving in real-time. Professional-grade safety for just $165.",
-    url: "https://attentia.prahaasnukala.com",
-    siteName: "Attentia",
-    type: "website",
-    locale: "en_US",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Attentia | AI-Powered Driver Safety",
-    description:
-      "Advanced AI to detect distracted driving in real-time. Professional-grade safety for just $165.",
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  metadataBase: new URL("https://attentia.prahaasnukala.com"),
+  title,
+  description,
+  authors: [{ name: "Prahaas Nukala" }],
+  alternates: { canonical: "/" },
+  openGraph: { title, description, url: "/", siteName: "Attentia", type: "website", locale: "en_US", images: [{ url: "/images/og.jpg", width: 1200, height: 630, alt: "A highway at dusk from the driver's seat" }] },
+  twitter: { card: "summary_large_image", title, description, images: ["/images/og.jpg"] },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = { themeColor: "#16224a" };
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={inter.variable}>
-      <body className="font-sans antialiased">{children}</body>
+    <html lang="en" className={overpass.variable}>
+      <body>{children}</body>
     </html>
   );
 }
